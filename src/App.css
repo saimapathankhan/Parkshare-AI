@@ -1,0 +1,732 @@
+/* =========================
+   GLOBAL STYLES
+========================= */
+
+:root {
+  --black: #171717;
+  --yellow: #ffd21c;
+  --yellow-dark: #a77d00;
+  --background: #f7f7f2;
+  --white: #ffffff;
+  --border: #deded8;
+  --muted: #555555;
+  --success: #16713c;
+  --error: #b91c1c;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Inter, Arial, sans-serif;
+  background: var(--background);
+  color: var(--black);
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid #d6a900;
+  outline-offset: 3px;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* =========================
+   NAVBAR
+========================= */
+
+.navbar {
+  background: var(--black);
+  color: var(--white);
+  padding: 18px 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: transparent;
+  border: 0;
+  color: var(--white);
+  font-size: 22px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.brand b {
+  color: var(--yellow);
+}
+
+.logo,
+.parking-icon {
+  display: grid;
+  place-items: center;
+  background: var(--yellow);
+  color: var(--black);
+  font-weight: 900;
+  border-radius: 12px;
+  flex-shrink: 0;
+}
+
+.logo {
+  width: 36px;
+  height: 36px;
+}
+
+nav {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+nav button,
+.back {
+  background: transparent;
+  border: 0;
+  color: inherit;
+}
+
+nav button {
+  padding: 10px 12px;
+  border-radius: 8px;
+}
+
+nav button:hover {
+  color: var(--yellow);
+}
+
+.nav-cta,
+.primary {
+  background: var(--yellow);
+  color: var(--black);
+  border: 1px solid transparent;
+  border-radius: 10px;
+  padding: 13px 20px;
+  font-weight: 700;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+nav .nav-cta {
+  background: var(--yellow);
+  color: var(--black);
+  padding: 13px 20px;
+}
+
+.primary:hover,
+.nav-cta:hover {
+  background: #efbd00;
+  transform: translateY(-1px);
+}
+
+.secondary {
+  background: transparent;
+  color: var(--black);
+  border: 1px solid var(--black);
+  border-radius: 10px;
+  padding: 13px 20px;
+  font-weight: 700;
+}
+
+.secondary:hover {
+  background: #eaeae4;
+}
+
+/* =========================
+   HOME PAGE
+========================= */
+
+.hero {
+  min-height: 75vh;
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  align-items: center;
+  gap: 48px;
+  padding: 65px 8%;
+}
+
+.hero-copy {
+  min-width: 0;
+}
+
+.hero h1 {
+  font-size: clamp(46px, 6vw, 82px);
+  line-height: 1.03;
+  letter-spacing: -3px;
+  margin: 22px 0;
+}
+
+.hero h1 em {
+  font-style: normal;
+  color: var(--yellow-dark);
+}
+
+.eyebrow,
+.tag {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.hero p,
+.card p,
+.hero-card p {
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.hero-card {
+  background: var(--yellow);
+  border: 2px solid var(--black);
+  border-radius: 24px;
+  padding: 40px;
+  box-shadow: 10px 10px 0 var(--black);
+}
+
+.parking-icon {
+  width: 88px;
+  height: 88px;
+  background: var(--black);
+  color: var(--yellow);
+  font-size: 58px;
+}
+
+.hero-card .primary {
+  background: var(--black);
+  color: var(--white);
+}
+
+.hero-card .primary:hover {
+  background: #333;
+}
+
+/* =========================
+   COMMON PAGE LAYOUT
+========================= */
+
+.content {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 45px 8%;
+}
+
+.content h1 {
+  margin: 16px 0 8px;
+}
+
+.back {
+  color: var(--muted);
+  padding: 8px 0;
+}
+
+.back:hover {
+  color: var(--black);
+  text-decoration: underline;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  padding: 14px 15px;
+  border: 1px solid #ccc;
+  border-radius: 10px;
+  background: var(--white);
+  color: var(--black);
+}
+
+input {
+  margin: 12px 0 24px;
+}
+
+select {
+  cursor: pointer;
+}
+
+textarea {
+  resize: vertical;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.card {
+  min-width: 0;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: 0 4px 16px #00000008;
+}
+
+.card h2,
+.card h3 {
+  margin: 12px 0;
+}
+
+.tag {
+  display: inline-block;
+  background: #fff1a6;
+  padding: 6px 10px;
+  border-radius: 20px;
+}
+
+.success {
+  color: var(--success);
+  font-weight: 700;
+}
+
+.error {
+  color: var(--error);
+  font-weight: 600;
+}
+
+/* =========================
+   PARKING SEARCH & MAP
+========================= */
+
+.discovery-layout {
+  display: grid;
+  grid-template-columns: minmax(260px, 1fr) minmax(0, 2fr);
+  gap: 20px;
+  align-items: start;
+  margin-top: 20px;
+}
+
+.results {
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+}
+
+.parking-map {
+  width: 100%;
+  height: 600px;
+  border: 2px solid var(--black);
+  border-radius: 16px;
+  overflow: hidden;
+  position: sticky;
+  top: 16px;
+  z-index: 0;
+  background: #e8e8e2;
+}
+
+.map-pin {
+  background: var(--yellow);
+  color: var(--black);
+  border: 2px solid var(--black);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-weight: 900;
+  box-shadow: 0 2px 5px #0004;
+}
+
+.search-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 16px 0;
+}
+
+.search-actions button {
+  min-height: 46px;
+}
+
+.search-filters {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 16px 0;
+}
+
+.search-filters select {
+  width: auto;
+  min-width: 100px;
+  padding: 8px 12px;
+}
+
+.location-text {
+  color: var(--muted);
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+/* =========================
+   LOGIN PAGE
+========================= */
+
+.login-layout {
+  min-height: calc(100vh - 86px);
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  background: var(--background);
+}
+
+.login-brand-panel {
+  background: var(--black);
+  color: var(--white);
+  padding: 48px 8%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 650px;
+}
+
+.login-back {
+  background: transparent;
+  border: 0;
+  color: var(--white);
+  text-align: left;
+  cursor: pointer;
+  font-size: 16px;
+  padding: 0;
+}
+
+.login-back:hover {
+  color: var(--yellow);
+}
+
+.login-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 26px;
+  font-weight: 800;
+}
+
+.login-brand strong,
+.login-brand-copy h1 span {
+  color: var(--yellow);
+}
+
+.login-brand-copy h1 {
+  font-size: clamp(42px, 5vw, 76px);
+  line-height: 1.08;
+  letter-spacing: -2px;
+  margin: 24px 0;
+}
+
+.login-brand-copy p {
+  color: #d4d4d4;
+  line-height: 1.7;
+  max-width: 440px;
+}
+
+.login-eyebrow,
+.login-form-label {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.login-eyebrow,
+.login-brand-footer {
+  color: var(--yellow);
+}
+
+.login-brand-footer {
+  font-weight: 700;
+}
+
+.login-form-panel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 30px;
+}
+
+.login-form-inner {
+  width: 100%;
+  max-width: 520px;
+}
+
+.login-form-inner h2 {
+  font-size: 38px;
+  margin: 12px 0 6px;
+  color: var(--black);
+}
+
+.login-subtitle {
+  color: #666;
+  margin-bottom: 28px;
+}
+
+/* Login role selection */
+
+.role-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin: 24px 0;
+}
+
+.role-card {
+  background: var(--white);
+  border: 1px solid #d5d5d5;
+  border-radius: 12px;
+  padding: 15px 8px;
+  cursor: pointer;
+  text-align: left;
+  color: var(--black);
+}
+
+.role-card strong,
+.role-card small {
+  display: block;
+}
+
+.role-card small {
+  margin-top: 5px;
+  color: #666;
+}
+
+.role-card:hover {
+  border-color: var(--yellow-dark);
+}
+
+.role-card.active {
+  background: #fff5b9;
+  border: 2px solid var(--black);
+}
+
+/* Login form */
+
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.login-form label {
+  font-weight: 700;
+}
+
+.login-form input {
+  width: 100%;
+  margin: 0;
+  padding: 15px;
+  border: 1px solid #ccc;
+  border-radius: 10px;
+  background: var(--white);
+  font-size: 16px;
+}
+
+.login-submit {
+  width: 100%;
+  margin-top: 10px;
+  background: var(--black);
+  color: var(--white);
+}
+
+.login-submit:hover {
+  background: #333;
+}
+
+.login-error {
+  color: var(--error);
+  font-size: 14px;
+  margin: 0;
+}
+
+.login-demo-note {
+  font-size: 13px;
+  color: #666;
+  margin-top: 20px;
+  line-height: 1.6;
+}
+
+.login-links {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.login-links button {
+  border: 0;
+  background: transparent;
+  color: var(--black);
+  text-decoration: underline;
+  padding: 4px;
+}
+
+/* =========================
+   RESPONSIVE DESIGN
+========================= */
+
+@media (max-width: 1000px) {
+  .navbar {
+    padding: 16px 5%;
+  }
+
+  .hero {
+    padding: 50px 6%;
+    gap: 30px;
+  }
+
+  .content {
+    padding: 35px 6%;
+  }
+}
+
+@media (max-width: 800px) {
+  .discovery-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .parking-map {
+    height: 400px;
+    position: static;
+  }
+
+  .login-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .login-brand-panel {
+    min-height: auto;
+    gap: 24px;
+    padding: 24px;
+  }
+
+  .login-brand-copy h1 {
+    font-size: 42px;
+  }
+
+  .login-form-panel {
+    padding: 30px 20px;
+  }
+}
+
+@media (max-width: 700px) {
+  .navbar {
+    flex-wrap: wrap;
+    padding: 14px 5%;
+  }
+
+  nav {
+    width: 100%;
+    gap: 6px;
+  }
+
+  nav button,
+  nav .nav-cta {
+    padding: 9px 12px;
+  }
+
+  .hero,
+  .cards {
+    grid-template-columns: 1fr;
+  }
+
+  .hero {
+    min-height: auto;
+    padding: 35px 6%;
+  }
+
+  .hero h1 {
+    font-size: clamp(42px, 10vw, 60px);
+    letter-spacing: -2px;
+  }
+
+  .hero-card {
+    padding: 25px;
+    box-shadow: 6px 6px 0 var(--black);
+  }
+
+  .role-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .login-form-inner h2 {
+    font-size: 32px;
+  }
+
+  .login-brand-panel {
+    padding: 20px;
+  }
+
+  .login-brand-copy h1 {
+    font-size: 36px;
+  }
+
+  .card {
+    padding: 18px;
+  }
+}
+
+@media (max-width: 400px) {
+  .brand {
+    font-size: 19px;
+  }
+
+  .hero h1 {
+    font-size: 38px;
+  }
+
+  .actions {
+    flex-direction: column;
+  }
+
+  .actions button {
+    width: 100%;
+  }
+
+  .parking-map {
+    height: 320px;
+  }
+}
+.login-form input {
+  margin: 0 0 12px;
+}
+
+.login-form-panel {
+  min-height: 650px;
+}
+
+@media (max-width: 768px) {
+  .login-form-panel {
+    min-height: auto;
+  }
+}
