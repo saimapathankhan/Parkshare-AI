@@ -1,0 +1,67 @@
+/* ParkShare AI - isolated Space Owner dashboard styles */
+.owner-shell{display:grid;grid-template-columns:250px minmax(0,1fr);min-height:calc(100vh - 88px);background:#f6f7fb;color:#17191f;border-radius:18px;overflow:hidden;margin:22px auto;max-width:1500px;border:1px solid #eceef3}
+.owner-sidebar{background:#111318;color:#fff;padding:25px 16px;display:flex;flex-direction:column;min-height:100%}
+.owner-brand{display:flex;align-items:center;gap:10px;font-size:18px;font-weight:750;padding:0 10px 32px}
+.owner-brand b{color:#f6c91c}
+.owner-brand-mark{width:36px;height:36px;border-radius:11px;background:#f6c91c;color:#171717;display:grid;place-items:center;font-weight:900}
+.owner-sidebar-label{font-size:10px;letter-spacing:1.5px;color:#858995;padding:0 12px 12px}
+.owner-nav{display:grid;gap:6px}
+.owner-nav-link{border:0;background:transparent;color:#c7c9d0;text-align:left;padding:12px;border-radius:10px;display:flex;align-items:center;gap:12px;font:inherit;font-size:13px;cursor:pointer}
+.owner-nav-link:hover,.owner-nav-link.selected{background:#282a30;color:#fff}
+.owner-nav-link.selected{box-shadow:inset 3px 0 #f6c91c}
+.owner-nav-icon{width:20px;text-align:center;font-size:17px;color:#f6c91c}
+.owner-nav-count{margin-left:auto;background:#f6c91c;color:#171717;border-radius:20px;padding:2px 7px;font-size:11px;font-weight:800}
+.owner-sidebar-foot{margin-top:auto;border-top:1px solid #30323a;padding:20px 8px 4px;display:flex;align-items:center;gap:10px;font-size:12px}
+.owner-sidebar-foot small{display:block;color:#a4a7b0;margin-top:3px}
+.owner-avatar,.owner-profile-avatar{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:#fff0ae;color:#242424;font-weight:800}
+.owner-main{min-width:0;padding:28px 32px 42px}
+.owner-topbar{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #e8eaf0;padding-bottom:20px;margin-bottom:25px}
+.owner-breadcrumb{font-size:11px;color:#888e9c}
+.owner-topbar h1{font-size:25px;margin:5px 0 0;letter-spacing:-.6px}
+.owner-account-pill{font-size:11px;color:#267b52;background:#e8f7ee;padding:8px 12px;border-radius:30px}
+.owner-welcome{display:flex;align-items:center;justify-content:space-between;gap:20px;margin:8px 0 24px}
+.owner-eyebrow{font-size:10px;font-weight:800;letter-spacing:1.4px;color:#a17b00}
+.owner-welcome h2,.owner-page-intro h2{font-size:23px;margin:7px 0}
+.owner-welcome p,.owner-page-intro p{font-size:13px;color:#777d89;margin:0}
+.owner-primary{background:#f6ca1b;color:#171717;border:0;border-radius:9px;padding:12px 17px;font-size:13px;font-weight:800;cursor:pointer}
+.owner-primary:hover{background:#e9bd0e}
+.owner-stats-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:22px}
+.owner-stat-card,.owner-panel{background:#fff;border:1px solid #e9ebf0;border-radius:13px}
+.owner-stat-card{padding:17px;display:flex;flex-direction:column;align-items:flex-start;gap:7px;min-width:0}
+.owner-stat-icon{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-weight:900;font-size:17px}
+.owner-stat-icon.blue{background:#e9f1ff;color:#3977cf}.owner-stat-icon.green{background:#e8f7ef;color:#218454}.owner-stat-icon.amber{background:#fff5d8;color:#a47b00}.owner-stat-icon.violet{background:#f0eaff;color:#7450b7}
+.owner-stat-card small{font-size:11px;color:#777d89}.owner-stat-card strong{font-size:25px;letter-spacing:-.5px}.owner-stat-note{font-size:10px;color:#969ba5}
+.owner-panel{padding:20px;margin-bottom:20px}
+.owner-panel-heading{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:17px}
+.owner-panel-heading h3{font-size:16px;margin:0 0 5px}.owner-panel-heading p{font-size:11px;color:#858b97;margin:0}
+.owner-text-button{border:0;background:transparent;color:#8b6a00;font-size:12px;font-weight:750;cursor:pointer}
+.owner-empty{padding:34px 15px;text-align:center;color:#777d89}.owner-empty>span{font-size:26px;color:#c4a329;display:block;margin-bottom:8px}.owner-empty b{color:#282b32;font-size:14px}.owner-empty p{font-size:12px;margin:7px 0 0}
+.owner-table-wrap{overflow-x:auto}.owner-table{width:100%;border-collapse:collapse;text-align:left;white-space:nowrap}.owner-table th{font-size:10px;text-transform:uppercase;letter-spacing:.5px;color:#9297a2;background:#fafbfc;padding:11px}.owner-table td{font-size:12px;padding:14px 11px;border-top:1px solid #eff0f3;color:#505560}.owner-table td b{color:#262932}
+.owner-status{display:inline-flex;align-items:center;border-radius:30px;padding:5px 9px;background:#e9f7ee;color:#27784d;font-size:10px;font-weight:750;white-space:nowrap}.owner-status.paused{background:#fff2df;color:#9a6500}
+.owner-page-intro{margin:4px 0 20px}.owner-space-form{margin-bottom:20px}
+.owner-form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.owner-form-grid label,.owner-availability-row label{display:grid;gap:7px;font-size:11px;font-weight:700;color:#515662}
+.owner-form-grid input,.owner-availability-row input,.owner-search{width:100%;box-sizing:border-box;border:1px solid #dfe2e8;border-radius:8px;padding:11px 12px;background:#fff;color:#20232a;font:inherit;font-size:12px;outline:none}
+.owner-form-grid input:focus,.owner-search:focus,.owner-availability-row input:focus{border-color:#d0a900;box-shadow:0 0 0 3px #f6ca1b24}
+.owner-span-2{grid-column:span 2}
+.owner-choice-group{margin:17px 0}.owner-choice-group>b{font-size:11px;display:block;margin-bottom:9px}.owner-choice-group>div{display:flex;flex-wrap:wrap;gap:9px}
+.owner-check{display:flex;align-items:center;gap:7px;border:1px solid #e4e6eb;padding:8px 11px;border-radius:8px;font-size:11px;color:#555b66}.owner-check input{accent-color:#d8ae00}
+.owner-list-heading{align-items:flex-end}.owner-search{max-width:230px}
+.owner-listings{display:grid;gap:11px}
+.owner-listing-card{border:1px solid #eceef2;border-radius:11px;padding:14px;display:flex;align-items:center;gap:14px}
+.owner-listing-symbol{width:42px;height:42px;border-radius:11px;background:#fff4c5;display:grid;place-items:center;font-weight:900;color:#9b7800;flex:none}
+.owner-listing-info{flex:1;min-width:0}.owner-listing-title{display:flex;align-items:center;gap:10px}.owner-listing-title h4{font-size:13px;margin:0}.owner-listing-info p{font-size:11px;color:#858b97;margin:6px 0}
+.owner-listing-meta{display:flex;flex-wrap:wrap;gap:13px;font-size:10px;color:#777d89}.owner-listing-meta b{color:#333}
+.owner-listing-actions{display:flex;flex-wrap:wrap;gap:6px}.owner-listing-actions button{border:1px solid #e2e4e9;background:#fff;border-radius:7px;padding:7px 9px;font-size:10px;cursor:pointer}.owner-listing-actions button:hover{background:#f7f7f8}.owner-listing-actions button.danger{color:#b33c3c}
+.owner-booking-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.owner-booking-card{border:1px solid #e9ebf0;border-radius:11px;padding:15px;min-width:0}
+.owner-booking-top{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:11px;color:#555}
+.owner-booking-card h4{font-size:15px;margin:13px 0 5px}.owner-booking-card>p{font-size:11px;color:#858b97;margin:0 0 14px}
+.owner-booking-details{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:13px 0;border-top:1px solid #eff0f3;border-bottom:1px solid #eff0f3}
+.owner-booking-details span{font-size:10px;color:#858b97}.owner-booking-details strong{display:block;color:#30343c;font-size:11px;margin-top:4px}
+.owner-booking-total{display:flex;justify-content:space-between;align-items:center;padding-top:13px;font-size:11px;color:#777}.owner-booking-total b{font-size:16px;color:#20232a}
+.owner-availability-list{display:grid;gap:12px}.owner-availability-row{display:flex;align-items:center;justify-content:space-between;gap:20px;border-bottom:1px solid #eff0f3;padding:12px 0}.owner-availability-row:last-child{border:0}.owner-availability-row>div b{display:block;font-size:13px}.owner-availability-row small{display:block;color:#858b97;font-size:10px;margin-top:5px}.owner-availability-row label{width:130px}.owner-availability-row input{padding:8px}
+.owner-earnings-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.owner-profile-panel{text-align:center;padding:30px}.owner-profile-avatar{width:65px;height:65px;margin:0 auto 12px;font-size:24px}.owner-profile-panel h3{margin:0;font-size:18px}.owner-profile-panel>p{font-size:12px;color:#858b97;margin:6px 0 25px}.owner-profile-details{max-width:560px;margin:auto;text-align:left}.owner-profile-details>div{display:flex;justify-content:space-between;gap:20px;padding:13px 4px;border-top:1px solid #eff0f3;font-size:12px}.owner-profile-details span{color:#858b97}.owner-profile-details b{text-align:right;overflow-wrap:anywhere}
+@media(max-width:1050px){.owner-shell{grid-template-columns:210px minmax(0,1fr)}.owner-main{padding:24px 20px}.owner-stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.owner-listing-card{align-items:flex-start;flex-wrap:wrap}.owner-listing-actions{width:100%;padding-left:56px}}
+@media(max-width:700px){.owner-shell{display:block;margin:10px;border-radius:12px}.owner-sidebar{min-height:0;padding:14px}.owner-brand{padding:0 5px 13px}.owner-sidebar-label,.owner-sidebar-foot{display:none}.owner-nav{display:flex;overflow-x:auto;padding-bottom:3px}.owner-nav-link{white-space:nowrap;padding:9px;font-size:11px}.owner-nav-icon{font-size:14px}.owner-main{padding:18px 13px 28px}.owner-topbar{align-items:flex-start}.owner-topbar h1{font-size:21px}.owner-account-pill{font-size:9px}.owner-welcome{align-items:flex-start;flex-direction:column}.owner-welcome h2{font-size:20px}.owner-stats-grid{gap:9px}.owner-stat-card{padding:13px}.owner-stat-card strong{font-size:21px}.owner-panel{padding:14px}.owner-form-grid{grid-template-columns:1fr}.owner-span-2{grid-column:auto}.owner-panel-heading.owner-list-heading{align-items:stretch;flex-direction:column}.owner-search{max-width:none}.owner-booking-grid{grid-template-columns:1fr}.owner-listing-actions{padding-left:0}.owner-listing-card{gap:10px}.owner-listing-info{min-width:calc(100% - 55px)}.owner-availability-row{align-items:flex-start}.owner-availability-row label{width:105px;flex:none}.owner-earnings-grid{grid-template-columns:1fr 1fr}}

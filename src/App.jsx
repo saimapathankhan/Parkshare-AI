@@ -119,6 +119,24 @@ function readStorage(key, fallback) {
   }
 }
 
+// Local date as YYYY-MM-DD (toISOString gives the UTC date)
+function localDate(date = new Date()) {
+  return date.toLocaleDateString("en-CA");
+}
+
+// An Active booking becomes Completed once its end time has passed
+function getStatus(booking) {
+  if (booking.status !== "Active") return booking.status || "Confirmed";
+  const end = new Date(`${booking.date}T${booking.time}`);
+  end.setHours(end.getHours() + Number(booking.duration || 1));
+  return end < new Date() ? "Completed" : "Active";
+}
+
+function isValidVehicleNumber(value) {
+  const plate = value.replace(/[\s-]/g, "").toUpperCase();
+  return /^([A-Z]{2}\d{1,2}[A-Z]{0,3}\d{4}|\d{2}BH\d{4}[A-Z]{1,2})$/.test(plate);
+}
+
 function makeBookingId() {
   return `PSA${Date.now().toString().slice(-7)}`;
 }
@@ -179,7 +197,7 @@ export default function App() {
   const { isLoaded, isSignedIn, user } = useUser();
   const { openSignIn, openSignUp, signOut } = useClerk();
 
-  const today = new Date().toISOString().slice(0, 10);
+  const today = localDate();
 
   const [loginOpen, setLoginOpen] = useState(false);
   const [role, setRole] = useState("driver");
@@ -199,11 +217,6 @@ export default function App() {
   const [duration, setDuration] = useState(2);
   const [vehicleType, setVehicleType] = useState("Car");
   const [vehicleNumber, setVehicleNumber] = useState("");
-
-  const [name, setName] = useState("");
-  const [area, setArea] = useState("");
-  const [price, setPrice] = useState("");
-  const [address, setAddress] = useState("");
 
   const [spaces, setSpaces] = useState(() =>
     readStorage("parkshare_spaces", initialSpaces)
@@ -274,11 +287,7 @@ export default function App() {
     if (!term) return spaces;
 
     return spaces.filter((space) =>
-      [
-        space.name,
-        space.area,
-        space.address,
-      ]
+      [space.name, space.area, space.address]
         .filter(Boolean)
         .join(" ")
         .toLowerCase()
@@ -290,55 +299,29 @@ export default function App() {
     (booking) => booking.userId === user?.id
   );
 
-  function addSpace(event) {
-    event.preventDefault();
-
-    if (!name.trim() || !area.trim() || Number(price) <= 0) return;
-
+  function addOwnerSpace(spaceData) {
     const nextSpace = {
       id: Date.now(),
-      name: name.trim(),
-      area: area.trim(),
-      address: address.trim() || `${area.trim()}, Pune`,
-      price: Number(price),
-      slots: 1,
+      ...spaceData,
+      ownerId: user.id,
       distance: "Distance unavailable",
       rating: null,
-      amenities: ["Owner listed"],
-      vehicleTypes: ["Car", "Bike"],
     };
 
     saveSpaces([...spaces, nextSpace]);
-    setName("");
-    setArea("");
-    setPrice("");
-    setAddress("");
-    alert("Parking space added successfully.");
   }
 
-  function addOwnerSpace(spaceData) {
-  const nextSpace = {
-    id: Date.now(),
-    ...spaceData,
-    ownerId: user.id,
-    distance: "Distance unavailable",
-    rating: null,
-  };
+  function updateOwnerSpace(id, updates) {
+    saveSpaces(
+      spaces.map((space) =>
+        space.id === id ? { ...space, ...updates } : space
+      )
+    );
+  }
 
-  saveSpaces([...spaces, nextSpace]);
-}
-
-function updateOwnerSpace(id, updates) {
-  saveSpaces(
-    spaces.map((space) =>
-      space.id === id ? { ...space, ...updates } : space
-    )
-  );
-}
-
-function deleteOwnerSpace(id) {
-  saveSpaces(spaces.filter((space) => space.id !== id));
-}
+  function deleteOwnerSpace(id) {
+    saveSpaces(spaces.filter((space) => space.id !== id));
+  }
 
   function startBooking(space) {
     if (!isSignedIn) {
@@ -346,9 +329,13 @@ function deleteOwnerSpace(id) {
       return;
     }
 
+    // Default to a full hour that is at least one hour from now
+    const next = new Date();
+    next.setHours(next.getHours() + 2, 0, 0, 0);
+
     setBookingSpace(space);
-    setBookingDate(today);
-    setBookingTime("09:00");
+    setBookingDate(localDate(next));
+    setBookingTime(`${String(next.getHours()).padStart(2, "0")}:00`);
     setDuration(2);
     setVehicleType(space.vehicleTypes?.[0] || "Car");
     setVehicleNumber("");
@@ -359,6 +346,16 @@ function deleteOwnerSpace(id) {
 
     if (!bookingDate || !bookingTime || !vehicleNumber.trim()) {
       alert("Please enter the booking date, time and vehicle number.");
+      return;
+    }
+
+    if (new Date(`${bookingDate}T${bookingTime}`) < new Date()) {
+      alert("Please select a future date and time.");
+      return;
+    }
+
+    if (!isValidVehicleNumber(vehicleNumber)) {
+      alert("Please enter a valid vehicle number, e.g. MH12AB1234.");
       return;
     }
 
@@ -667,7 +664,7 @@ function deleteOwnerSpace(id) {
                   {[...myBookings].reverse().map((booking) => (
                     <article className="card booking-card" key={booking.id}>
                       <div>
-                        <span className="status-pill">{booking.status || "Confirmed"}</span>
+                        <span className="status-pill">{getStatus(booking)}</span>
                         <h2>{booking.name}</h2>
                         <p>Booking ID: <b>{booking.bookingId}</b></p>
                         <p>📅 {formatDate(booking.date)} · {booking.time}</p>
@@ -710,7 +707,7 @@ function deleteOwnerSpace(id) {
                     <p><span>Time</span><b>{passData.time} · {passData.duration || 1} hour(s)</b></p>
                     <p><span>Vehicle</span><b>{passData.vehicleType || "Vehicle"} · {passData.vehicleNumber || "Not provided"}</b></p>
                     <p><span>Amount</span><b>₹{passData.totalAmount ?? passData.price}</b></p>
-                    <p><span>Status</span><b className="active-status">{passData.status || "Confirmed"}</b></p>
+                    <p><span>Status</span><b className="active-status">{getStatus(passData)}</b></p>
                   </div>
                   <div className="qr-demo">
                     <div className="qr-grid" aria-label="Decorative demo QR pattern">
@@ -744,15 +741,15 @@ function deleteOwnerSpace(id) {
       )}
 
       {isSignedIn && role === "owner" && (
-  <OwnerDashboard
-    user={user}
-    spaces={spaces}
-    bookings={bookings}
-    onAddSpace={addOwnerSpace}
-    onUpdateSpace={updateOwnerSpace}
-    onDeleteSpace={deleteOwnerSpace}
-  />
-)}
+        <OwnerDashboard
+          user={user}
+          spaces={spaces}
+          bookings={bookings.map((b) => ({ ...b, status: getStatus(b) }))}
+          onAddSpace={addOwnerSpace}
+          onUpdateSpace={updateOwnerSpace}
+          onDeleteSpace={deleteOwnerSpace}
+        />
+      )}
 
       {isSignedIn && role === "admin" && (
         <main className="content">
